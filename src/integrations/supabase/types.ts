@@ -26,6 +26,7 @@ export type Database = {
           user_id: string
           yield_rate: number
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -58,6 +59,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -90,6 +92,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action?: string | null
           batch_at?: string
@@ -134,6 +137,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           appreciation?: number
           created_at?: string
@@ -167,6 +171,7 @@ export type Database = {
           monthly_limit: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -198,6 +203,7 @@ export type Database = {
           notes: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -232,6 +238,7 @@ export type Database = {
           pattern: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -262,6 +269,7 @@ export type Database = {
           notes: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -303,6 +311,7 @@ export type Database = {
           relationship: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           age?: number
           created_at?: string
@@ -336,6 +345,7 @@ export type Database = {
           per_usd: number
           source: string
         }
+        ComputedFields: never
         Insert: {
           as_of?: string
           currency: string
@@ -367,6 +377,7 @@ export type Database = {
           target_year: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string
@@ -413,6 +424,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -450,6 +462,7 @@ export type Database = {
           notes: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           asset_class?: string
           created_at?: string
@@ -487,6 +500,7 @@ export type Database = {
           saved: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -515,15 +529,16 @@ export type Database = {
           id: string
           net_worth: number | null
           period: string
-          report: Json
+          report: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           net_worth?: number | null
           period: string
-          report: Json
+          report: NonNullable<Json>
           user_id: string
         }
         Update: {
@@ -531,7 +546,7 @@ export type Database = {
           id?: string
           net_worth?: number | null
           period?: string
-          report?: Json
+          report?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []
@@ -550,6 +565,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assets?: number
           cash?: number
@@ -589,7 +605,7 @@ export type Database = {
           foreign_inflation: number
           full_name: string | null
           fx_depreciation: number
-          fx_overrides: Json
+          fx_overrides: NonNullable<Json>
           goals: string | null
           grow_contributions: boolean
           health_cover: number
@@ -604,6 +620,7 @@ export type Database = {
           updated_at: string
           usd_ngn_rate: number
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           base_currency?: string
@@ -614,7 +631,7 @@ export type Database = {
           foreign_inflation?: number
           full_name?: string | null
           fx_depreciation?: number
-          fx_overrides?: Json
+          fx_overrides?: NonNullable<Json>
           goals?: string | null
           grow_contributions?: boolean
           health_cover?: number
@@ -639,7 +656,7 @@ export type Database = {
           foreign_inflation?: number
           full_name?: string | null
           fx_depreciation?: number
-          fx_overrides?: Json
+          fx_overrides?: NonNullable<Json>
           goals?: string | null
           grow_contributions?: boolean
           health_cover?: number
@@ -658,21 +675,22 @@ export type Database = {
       }
       scenarios: {
         Row: {
-          changes: Json
+          changes: NonNullable<Json>
           created_at: string
           id: string
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          changes?: Json
+          changes?: NonNullable<Json>
           created_at?: string
           id?: string
           name: string
           user_id: string
         }
         Update: {
-          changes?: Json
+          changes?: NonNullable<Json>
           created_at?: string
           id?: string
           name?: string
@@ -697,6 +715,7 @@ export type Database = {
           txn_date: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           amount_minor: number
