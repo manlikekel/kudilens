@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import {
   Bell,
   Compass,
+  CreditCard,
   Download,
   Eye,
   EyeOff,
@@ -80,6 +81,7 @@ const groups: { label: string; items: NavItem[] }[] = [
       { to: "/plan", label: "Plan", icon: Compass },
       { to: "/invest", label: "Invest", icon: TrendingUp },
       { to: "/spending", label: "Spending", icon: Receipt },
+      { to: "/debts", label: "Debt monitoring", short: "Debts", icon: CreditCard },
       { to: "/insights", label: "Insights", icon: Bell },
     ],
   },

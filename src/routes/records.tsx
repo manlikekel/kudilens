@@ -24,6 +24,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/records")({
+  validateSearch: (search: Record<string, unknown>): { tab?: string } =>
+    typeof search["tab"] === "string" ? { tab: search["tab"] } : {},
   head: () => ({
     meta: [
       { title: "My numbers — KudiLens" },
@@ -58,7 +60,11 @@ const CURRENCIES = ["NGN", "USD", "GBP", "EUR", "CAD"];
 function Records() {
   const { user } = useAuth();
   const { data, isLoading, error } = useFinance(user?.id);
-  const [tab, setTab] = useState("profile");
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const allowedTabs = ["profile", "accounts", "assets", "family", "flows", "debts", "investments", "goals", "lumps"];
+  const tab = search.tab && allowedTabs.includes(search.tab) ? search.tab : "profile";
+  const setTab = (value: string) => navigate({ search: { tab: value }, replace: true });
 
   if (isLoading) return <p className="text-muted-foreground">Loading your numbers…</p>;
   if (error) return <p className="text-destructive">Could not load data: {error.message}</p>;

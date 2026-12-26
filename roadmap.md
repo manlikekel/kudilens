@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Dedicated Debt monitoring page with balances, payment warnings, payoff estimates and links to debt management
+
 - [x] Backend tables + login (email, Google)
 - [x] Dashboard with projections & insights
 - [x] "My numbers" page (profile, family, income/spending, debts, investments, goals, yearly costs, assumptions)

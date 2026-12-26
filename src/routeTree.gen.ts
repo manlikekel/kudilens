@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdvisorRouteImport } from './routes/advisor'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CheckInRouteImport } from './routes/check-in'
+import { Route as DebtsRouteImport } from './routes/debts'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as IdeasRouteImport } from './routes/ideas'
 import { Route as InsightsRouteImport } from './routes/insights'
@@ -60,6 +61,11 @@ const AuthRoute = AuthRouteImport.update({
 const CheckInRoute = CheckInRouteImport.update({
   id: '/check-in',
   path: '/check-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DebtsRoute = DebtsRouteImport.update({
+  id: '/debts',
+  path: '/debts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuideRoute = GuideRouteImport.update({
@@ -209,6 +215,7 @@ export interface FileRoutesByFullPath {
   '/advisor': typeof AdvisorRoute
   '/auth': typeof AuthRoute
   '/check-in': typeof CheckInRoute
+  '/debts': typeof DebtsRoute
   '/guide': typeof GuideRoute
   '/ideas': typeof IdeasRoute
   '/insights': typeof InsightsRoute
@@ -243,6 +250,7 @@ export interface FileRoutesByTo {
   '/advisor': typeof AdvisorRoute
   '/auth': typeof AuthRoute
   '/check-in': typeof CheckInRoute
+  '/debts': typeof DebtsRoute
   '/guide': typeof GuideRoute
   '/ideas': typeof IdeasRoute
   '/insights': typeof InsightsRoute
@@ -278,6 +286,7 @@ export interface FileRoutesById {
   '/advisor': typeof AdvisorRoute
   '/auth': typeof AuthRoute
   '/check-in': typeof CheckInRoute
+  '/debts': typeof DebtsRoute
   '/guide': typeof GuideRoute
   '/ideas': typeof IdeasRoute
   '/insights': typeof InsightsRoute
@@ -314,6 +323,7 @@ export interface FileRouteTypes {
     | '/advisor'
     | '/auth'
     | '/check-in'
+    | '/debts'
     | '/guide'
     | '/ideas'
     | '/insights'
@@ -348,6 +358,7 @@ export interface FileRouteTypes {
     | '/advisor'
     | '/auth'
     | '/check-in'
+    | '/debts'
     | '/guide'
     | '/ideas'
     | '/insights'
@@ -382,6 +393,7 @@ export interface FileRouteTypes {
     | '/advisor'
     | '/auth'
     | '/check-in'
+    | '/debts'
     | '/guide'
     | '/ideas'
     | '/insights'
@@ -417,6 +429,7 @@ export interface RootRouteChildren {
   AdvisorRoute: typeof AdvisorRoute
   AuthRoute: typeof AuthRoute
   CheckInRoute: typeof CheckInRoute
+  DebtsRoute: typeof DebtsRoute
   GuideRoute: typeof GuideRoute
   IdeasRoute: typeof IdeasRoute
   InsightsRoute: typeof InsightsRoute
@@ -475,6 +488,13 @@ declare module '@tanstack/react-router' {
       path: '/check-in'
       fullPath: '/check-in'
       preLoaderRoute: typeof CheckInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/debts': {
+      id: '/debts'
+      path: '/debts'
+      fullPath: '/debts'
+      preLoaderRoute: typeof DebtsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guide': {
@@ -681,6 +701,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdvisorRoute: AdvisorRoute,
   AuthRoute: AuthRoute,
   CheckInRoute: CheckInRoute,
+  DebtsRoute: DebtsRoute,
   GuideRoute: GuideRoute,
   IdeasRoute: IdeasRoute,
   InsightsRoute: InsightsRoute,
